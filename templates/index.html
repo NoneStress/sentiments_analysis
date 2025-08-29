@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sentiment Analysis Demo</title>
+</head>
+<body>
+  <h2>Analyse de sentiment</h2>
+  
+  <textarea id="inputText" rows="5" cols="50" placeholder="Écris ton avis ici..."></textarea>
+  <br><br>
+  <button onclick="analyze()">Analyser</button>
+  
+  <h3>Résultat :</h3>
+  <pre id="result"></pre>
+  
+  <script>
+    async function analyze() {
+      const text = document.getElementById("inputText").value;
+      const response = await fetch("http://127.0.0.1:8000/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: text })
+      });
+      const data = await response.json();
+      document.getElementById("result").textContent = JSON.stringify(data, null, 1);
+    }
+  </script>
+</body>
+</html>
